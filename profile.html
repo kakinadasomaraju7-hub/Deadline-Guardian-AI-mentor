@@ -1,0 +1,42 @@
+
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Profile</title>
+<style>
+body{margin:0;font-family:Arial;background:#0f172a;color:#fff}
+.container{max-width:700px;margin:40px auto;background:#1e293b;padding:24px;border-radius:12px}
+.avatar{width:100px;height:100px;border-radius:50%;background:#38bdf8;display:flex;align-items:center;justify-content:center;font-size:40px;margin:auto}
+input{width:100%;padding:10px;margin:8px 0;border:none;border-radius:8px}
+button{padding:10px 16px;border:none;border-radius:8px;background:#38bdf8;cursor:pointer;margin-right:8px}
+.stat{display:inline-block;background:#334155;padding:12px;border-radius:8px;margin:8px}
+#msg{margin-top:10px}
+</style></head><body>
+<div class="container">
+<div class="avatar">👤</div>
+<h2 style="text-align:center">My Profile</h2>
+<label>Name</label><input id="name">
+<label>Email</label><input id="email" disabled>
+<div>
+<button id="save">Save Profile</button>
+<button id="logout">Logout</button>
+</div>
+<h3>Statistics</h3>
+<div class="stat">Completed: <span id="completed">0</span></div>
+<div class="stat">Pending: <span id="pending">0</span></div>
+<div id="msg"></div>
+</div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,onAuthStateChanged,updateProfile,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,collection,getDocs} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const firebaseConfig={apiKey:"AIzaSyDHq4c8tT5M3R6T26QXPucu1Mu0EWS9sZA",authDomain:"deadline-20df6.firebaseapp.com",projectId:"deadline-20df6",storageBucket:"deadline-20df6.firebasestorage.app",messagingSenderId:"1057218078917",appId:"1:1057218078917:web:3f4af6510f8fcc7f72a8ac",measurementId:"G-7F8FX15D46"};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),msg=document.getElementById("msg");
+onAuthStateChanged(auth,async u=>{
+ if(!u){location="login.html";return;}
+ name.value=u.displayName||""; email.value=u.email;
+ let c=0,p=0; const snap=await getDocs(collection(db,"tasks"));
+ snap.forEach(d=>d.data().completed?c++:p++);
+ completed.textContent=c; pending.textContent=p;
+});
+save.onclick=async()=>{try{await updateProfile(auth.currentUser,{displayName:name.value});msg.textContent="Profile updated";}catch(e){msg.textContent=e.message;}};
+logout.onclick=()=>signOut(auth).then(()=>location="login.html");
+</script></body></html>

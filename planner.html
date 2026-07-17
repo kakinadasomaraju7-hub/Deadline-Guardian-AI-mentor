@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Planner</title>
+<style>
+body{font-family:Arial,sans-serif;background:#0f172a;color:#fff;margin:0}
+.container{max-width:900px;margin:auto;padding:24px}
+.card{background:#1e293b;border-radius:10px;padding:20px;margin:16px 0}
+h1,h2{color:#38bdf8}
+li{margin:8px 0}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🤖 AI Smart Planner</h1>
+<div class="card">
+<h2>Today's Recommended Schedule</h2>
+<ul id="schedule"><li>Loading...</li></ul>
+</div>
+<div class="card">
+<h2>AI Insights</h2>
+<ul id="insights"><li>Analyzing...</li></ul>
+</div>
+<div class="card">
+<p>Total: <span id="total">0</span></p>
+<p>Completed: <span id="completed">0</span></p>
+<p>Pending: <span id="pending">0</span></p>
+</div>
+</div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,collection,query,where,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDHq4c8tT5M3R6T26QXPucu1Mu0EWS9sZA",
+  authDomain: "deadline-20df6.firebaseapp.com",
+  databaseURL: "https://deadline-20df6-default-rtdb.firebaseio.com",
+  projectId: "deadline-20df6",
+  storageBucket: "deadline-20df6.firebasestorage.app",
+  messagingSenderId: "1057218078917",
+  appId: "1:1057218078917:web:3f4af6510f8fcc7f72a8ac",
+  measurementId: "G-7F8FX15D46"
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+
+onAuthStateChanged(auth,user=>{
+ if(!user){ location.href="login.html"; return; }
+
+ const q=query(collection(db,"tasks"),where("userId","==",user.uid));
+
+ onSnapshot(q, async snap=>{
+   const tasks=[];
+   let completed=0;
+   snap.forEach(d=>{
+      const t={id:d.id,...d.data()};
+      tasks.push(t);
+      if(t.completed) completed++;
+   });
+
+   const pending=tasks.filter(t=>!t.completed);
+   document.getElementById("total").textContent=tasks.length;
+   document.getElementById("completed").textContent=completed;
+   document.getElementById("pending").textContent=pending.length;
+
+   const priority=pending.some(t=>t.priority==="High")?"High":"Medium";
+   const difficulty=pending.some(t=>t.difficulty==="Hard")?"Hard":"Medium";
+
+   try{
+      const res=await fetch("http://localhost:3000/predict",{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({
+          hours_left:5,
+          priority,
+          difficulty,
+          estimated_hours:pending.length*2,
+          completed_tasks:completed,
+          pending_tasks:pending.length,
+          study_hours_per_day:3,
+          tasks:pending.map(t=>t.title||t.taskName||"Task")
+        })
+      });
+
+      const result=await res.json();
+
+      const s=document.getElementById("schedule");
+      s.innerHTML="";
+      (result.schedule||[]).forEach(x=>{
+        const li=document.createElement("li");
+        li.textContent=`${x.task} - ${x.time}`;
+        s.appendChild(li);
+      });
+
+      const i=document.getElementById("insights");
+      i.innerHTML="";
+      [result.message,`Risk: ${result.risk}%`].forEach(m=>{
+        const li=document.createElement("li");
+        li.textContent=m;
+        i.appendChild(li);
+      });
+
+   }catch(e){
+      document.getElementById("insights").innerHTML="<li>ML server connection failed.</li>";
+      console.error(e);
+   }
+ });
+});
+</script>
+</body>
+</html>

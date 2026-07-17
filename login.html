@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Deadline Guardian AI | Login</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+min-height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+background:
+linear-gradient(135deg,#0f172a,#312e81,#2563eb);
+
+overflow:hidden;
+
+}
+
+body::before{
+
+content:"";
+
+position:absolute;
+
+width:350px;
+
+height:350px;
+
+background:#38bdf866;
+
+border-radius:50%;
+
+top:-120px;
+
+left:-100px;
+
+filter:blur(70px);
+
+}
+
+body::after{
+
+content:"";
+
+position:absolute;
+
+width:350px;
+
+height:350px;
+
+background:#8b5cf655;
+
+border-radius:50%;
+
+bottom:-120px;
+
+right:-100px;
+
+filter:blur(80px);
+
+}
+
+.container{
+
+width:1100px;
+
+max-width:95%;
+
+display:grid;
+
+grid-template-columns:1fr 1fr;
+
+border-radius:25px;
+
+overflow:hidden;
+
+background:rgba(255,255,255,.08);
+
+backdrop-filter:blur(18px);
+
+box-shadow:0 25px 60px rgba(0,0,0,.35);
+
+}
+
+.left{
+
+padding:55px;
+
+color:white;
+
+background:
+linear-gradient(160deg,#0f172a,#312e81);
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:center;
+
+}
+
+.logo{
+
+font-size:70px;
+
+margin-bottom:20px;
+
+}
+
+.left h1{
+
+font-size:40px;
+
+margin-bottom:15px;
+
+}
+
+.left p{
+
+color:#dbeafe;
+
+line-height:1.8;
+
+margin-bottom:35px;
+
+}
+
+.feature{
+
+display:flex;
+
+align-items:center;
+
+gap:18px;
+
+margin:18px 0;
+
+}
+
+.icon{
+
+width:50px;
+
+height:50px;
+
+border-radius:14px;
+
+background:#7c3aed;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+font-size:22px;
+
+}
+
+.right{
+
+background:white;
+
+padding:55px;
+
+}
+
+.right h2{
+
+font-size:38px;
+
+color:#0f172a;
+
+margin-bottom:8px;
+
+}
+
+.sub{
+
+color:#64748b;
+
+margin-bottom:30px;
+
+}
+
+.inputBox{
+
+margin-bottom:20px;
+
+}
+
+.inputBox label{
+
+display:block;
+
+margin-bottom:8px;
+
+font-weight:500;
+
+color:#334155;
+
+}
+
+.field{
+
+display:flex;
+
+align-items:center;
+
+border:1px solid #d1d5db;
+
+border-radius:14px;
+
+padding:14px;
+
+}
+
+.field i{
+
+color:#64748b;
+
+font-size:18px;
+
+}
+
+.field input{
+
+flex:1;
+
+border:none;
+
+outline:none;
+
+margin-left:12px;
+
+font-size:15px;
+
+}
+
+.eye{
+
+cursor:pointer;
+
+font-size:18px;
+
+color:#64748b;
+
+}
+
+.options{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+font-size:14px;
+
+margin-bottom:22px;
+
+}
+
+.options a{
+
+text-decoration:none;
+
+color:#2563eb;
+
+font-weight:500;
+
+}
+
+.loginBtn{
+
+width:100%;
+
+padding:15px;
+
+border:none;
+
+border-radius:14px;
+
+background:
+linear-gradient(135deg,#2563eb,#7c3aed);
+
+color:white;
+
+font-size:16px;
+
+font-weight:600;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+.loginBtn:hover{
+
+transform:translateY(-2px);
+
+}
+
+.divider{
+
+text-align:center;
+
+margin:25px 0;
+
+color:#64748b;
+
+position:relative;
+
+}
+
+.divider::before{
+
+content:"";
+
+position:absolute;
+
+left:0;
+
+top:50%;
+
+width:42%;
+
+height:1px;
+
+background:#d1d5db;
+
+}
+
+.divider::after{
+
+content:"";
+
+position:absolute;
+
+right:0;
+
+top:50%;
+
+width:42%;
+
+height:1px;
+
+background:#d1d5db;
+
+}
+
+.googleBtn{
+
+width:100%;
+
+padding:15px;
+
+border:1px solid #d1d5db;
+
+border-radius:14px;
+
+background:white;
+
+cursor:pointer;
+
+font-size:15px;
+
+font-weight:600;
+
+}
+
+.googleBtn:hover{
+
+background:#f8fafc;
+
+}
+
+.footer{
+
+text-align:center;
+
+margin-top:25px;
+
+font-size:15px;
+
+}
+
+.footer a{
+
+text-decoration:none;
+
+font-weight:600;
+
+color:#2563eb;
+
+}
+
+#error{
+
+margin-top:18px;
+
+color:#dc2626;
+
+font-size:14px;
+
+text-align:center;
+
+}
+
+#loading{
+
+display:none;
+
+margin-top:18px;
+
+text-align:center;
+
+color:#2563eb;
+
+font-weight:600;
+
+}
+
+@media(max-width:900px){
+
+.container{
+
+grid-template-columns:1fr;
+
+}
+
+.left{
+
+display:none;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="left">
+
+<div class="logo">🤖</div>
+
+<h1>Deadline Guardian AI</h1>
+
+<p>
+
+Stay organized.
+
+Beat deadlines.
+
+Achieve your academic goals using AI-powered planning.
+
+</p>
+
+<div class="feature">
+
+<div class="icon">📅</div>
+
+<div>
+
+<b>Smart Scheduling</b><br>
+
+AI creates your study plan.
+
+</div>
+
+</div>
+
+<div class="feature">
+
+<div class="icon">⏰</div>
+
+<div>
+
+<b>Deadline Alerts</b><br>
+
+Never miss an assignment.
+
+</div>
+
+</div>
+
+<div class="feature">
+
+<div class="icon">📊</div>
+
+<div>
+
+<b>Productivity Analytics</b><br>
+
+Track your study progress.
+
+</div>
+
+</div>
+
+<div class="feature">
+
+<div class="icon">🤖</div>
+
+<div>
+
+<b>AI Assistant</b><br>
+
+Personalized study recommendations.
+
+</div>
+
+</div>
+
+</div>
+
+<div class="right">
+
+<h2>Welcome Back!</h2>
+
+<p class="sub">
+
+Login to continue.
+
+</p>
+
+<form id="loginForm">
+    <!-- Email -->
+
+<div class="inputBox">
+
+<label>Email Address</label>
+
+<div class="field">
+
+<i class="fa-solid fa-envelope"></i>
+
+<input
+type="email"
+id="email"
+placeholder="Enter your email"
+required>
+
+</div>
+
+</div>
+
+<!-- Password -->
+
+<div class="inputBox">
+
+<label>Password</label>
+
+<div class="field">
+
+<i class="fa-solid fa-lock"></i>
+
+<input
+type="password"
+id="password"
+placeholder="Enter your password"
+required>
+
+<i
+id="togglePassword"
+class="fa-solid fa-eye eye"></i>
+
+</div>
+
+</div>
+
+<div class="options">
+
+<label>
+
+<input
+type="checkbox"
+id="rememberMe">
+
+ Remember Me
+
+</label>
+
+<a
+href="#"
+id="forgotPassword">
+
+Forgot Password?
+
+</a>
+
+</div>
+
+<button
+class="loginBtn"
+type="submit">
+
+<i class="fa-solid fa-right-to-bracket"></i>
+
+ Login
+
+</button>
+
+<div class="divider">
+
+OR
+
+</div>
+
+<button
+type="button"
+class="googleBtn"
+id="googleLogin">
+
+<i class="fa-brands fa-google"></i>
+
+ Continue with Google
+
+</button>
+
+<div id="loading">
+
+<i class="fa-solid fa-spinner fa-spin"></i>
+
+ Signing in...
+
+</div>
+
+<div id="error"></div>
+
+<div class="footer">
+
+Don't have an account?
+
+<a href="signup.html">
+
+Create Account
+
+</a>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+<!-- Firebase Script -->
+
+<script type="module">
+
+import { initializeApp }
+
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+
+getAuth,
+
+signInWithEmailAndPassword,
+
+GoogleAuthProvider,
+
+signInWithPopup,
+
+sendPasswordResetEmail,
+
+setPersistence,
+
+browserLocalPersistence,
+
+browserSessionPersistence
+
+}
+
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyDHq4c8tT5M3R6T26QXPucu1Mu0EWS9sZA",
+  authDomain: "deadline-20df6.firebaseapp.com",
+  databaseURL: "https://deadline-20df6-default-rtdb.firebaseio.com",
+  projectId: "deadline-20df6",
+  storageBucket: "deadline-20df6.firebasestorage.app",
+  messagingSenderId: "1057218078917",
+  appId: "1:1057218078917:web:3f4af6510f8fcc7f72a8ac",
+  measurementId: "G-7F8FX15D46"
+};
+const app=initializeApp(firebaseConfig);
+
+const auth=getAuth(app);
+
+const googleProvider=new GoogleAuthProvider();
+
+const loginForm=document.getElementById("loginForm");
+
+const email=document.getElementById("email");
+
+const password=document.getElementById("password");
+
+const rememberMe=document.getElementById("rememberMe");
+
+const error=document.getElementById("error");
+
+const loading=document.getElementById("loading");
+
+const togglePassword=document.getElementById("togglePassword");
+// -------------------------------
+// Show / Hide Password
+// -------------------------------
+
+togglePassword.addEventListener("click",()=>{
+
+if(password.type==="password"){
+
+password.type="text";
+
+togglePassword.classList.remove("fa-eye");
+
+togglePassword.classList.add("fa-eye-slash");
+
+}else{
+
+password.type="password";
+
+togglePassword.classList.remove("fa-eye-slash");
+
+togglePassword.classList.add("fa-eye");
+
+}
+
+});
+
+// -------------------------------
+// Email Password Login
+// -------------------------------
+
+loginForm.addEventListener("submit",async(e)=>{
+
+e.preventDefault();
+
+error.innerHTML="";
+
+loading.style.display="block";
+
+try{
+
+await setPersistence(
+
+auth,
+
+rememberMe.checked
+
+? browserLocalPersistence
+
+: browserSessionPersistence
+
+);
+
+await signInWithEmailAndPassword(
+
+auth,
+
+email.value,
+
+password.value
+
+);
+
+loading.style.display="none";
+
+window.location.href="dashboard.html";
+
+}
+
+catch(err){
+
+loading.style.display="none";
+
+switch(err.code){
+
+case "auth/invalid-email":
+
+error.innerHTML="Invalid email address.";
+
+break;
+
+case "auth/user-not-found":
+
+error.innerHTML="No account found.";
+
+break;
+
+case "auth/wrong-password":
+
+error.innerHTML="Incorrect password.";
+
+break;
+
+case "auth/invalid-credential":
+
+error.innerHTML="Incorrect email or password.";
+
+break;
+
+case "auth/too-many-requests":
+
+error.innerHTML="Too many attempts. Try again later.";
+
+break;
+
+default:
+
+error.innerHTML=err.message;
+
+}
+
+}
+
+});
+
+// -------------------------------
+// Google Login
+// -------------------------------
+
+document.getElementById("googleLogin")
+
+.addEventListener("click",async()=>{
+
+error.innerHTML="";
+
+loading.style.display="block";
+
+try{
+
+await signInWithPopup(auth,googleProvider);
+
+loading.style.display="none";
+
+window.location.href="dashboard.html";
+
+}
+
+catch(err){
+
+loading.style.display="none";
+
+error.innerHTML=err.message;
+
+}
+
+});
+
+// -------------------------------
+// Forgot Password
+// -------------------------------
+
+document.getElementById("forgotPassword")
+
+.addEventListener("click",async(e)=>{
+
+e.preventDefault();
+
+if(email.value===""){
+
+alert("Enter your email first.");
+
+return;
+
+}
+
+try{
+
+await sendPasswordResetEmail(
+
+auth,
+
+email.value
+
+);
+
+alert(
+
+"Password reset email sent."
+
+);
+
+}
+
+catch(err){
+
+alert(err.message);
+
+}
+
+});
+
+// -------------------------------
+// Auto Fill Remembered Email
+// -------------------------------
+
+window.onload=function(){
+
+const saved=
+
+localStorage.getItem("rememberEmail");
+
+if(saved){
+
+email.value=saved;
+
+rememberMe.checked=true;
+
+}
+
+};
+
+rememberMe.addEventListener("change",()=>{
+
+if(rememberMe.checked){
+
+localStorage.setItem(
+
+"rememberEmail",
+
+email.value
+
+);
+
+}else{
+
+localStorage.removeItem(
+
+"rememberEmail"
+
+);
+
+}
+
+});
+
+email.addEventListener("input",()=>{
+
+if(rememberMe.checked){
+
+localStorage.setItem(
+
+"rememberEmail",
+
+email.value
+
+);
+
+}
+
+});
+
+</script>
+
+</body>
+
+</html>

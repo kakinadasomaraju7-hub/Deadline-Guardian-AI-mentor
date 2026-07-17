@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deadline Guardian AI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+background:linear-gradient(135deg,#0f172a,#1e293b,#2563eb);
+color:white;
+overflow-x:hidden;
+
+}
+
+/* NAVBAR */
+
+nav{
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 8%;
+position:fixed;
+width:100%;
+top:0;
+background:rgba(0,0,0,.15);
+backdrop-filter:blur(12px);
+z-index:1000;
+
+}
+
+.logo{
+
+font-size:30px;
+font-weight:700;
+color:#38bdf8;
+
+}
+
+nav ul{
+
+display:flex;
+list-style:none;
+gap:30px;
+
+}
+
+nav ul li a{
+
+text-decoration:none;
+color:white;
+font-weight:500;
+transition:.3s;
+
+}
+
+nav ul li a:hover{
+
+color:#38bdf8;
+
+}
+
+.btn{
+
+padding:12px 28px;
+background:#38bdf8;
+border:none;
+border-radius:30px;
+font-size:16px;
+cursor:pointer;
+color:white;
+font-weight:600;
+transition:.4s;
+
+}
+
+.btn:hover{
+
+background:#0ea5e9;
+transform:scale(1.05);
+
+}
+
+/* HERO */
+
+.hero{
+
+min-height:100vh;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:120px 8%;
+
+}
+
+.left{
+
+max-width:600px;
+
+}
+
+.left h1{
+
+font-size:60px;
+margin-bottom:20px;
+
+}
+
+.left h1 span{
+
+color:#38bdf8;
+
+}
+
+.left p{
+
+font-size:20px;
+line-height:35px;
+margin-bottom:35px;
+color:#dbeafe;
+
+}
+
+.buttons{
+
+display:flex;
+gap:20px;
+
+}
+
+.secondary{
+
+background:transparent;
+border:2px solid #38bdf8;
+
+}
+
+/* RIGHT */
+
+.right{
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+}
+
+.circle{
+
+width:420px;
+height:420px;
+border-radius:50%;
+background:rgba(255,255,255,.08);
+display:flex;
+justify-content:center;
+align-items:center;
+backdrop-filter:blur(20px);
+animation:float 4s ease-in-out infinite;
+
+}
+
+.circle img{
+
+width:280px;
+
+}
+
+@keyframes float{
+
+50%{
+transform:translateY(-20px);
+}
+
+}
+
+/* FEATURES */
+
+.features{
+
+padding:80px 8%;
+text-align:center;
+
+}
+
+.features h2{
+
+font-size:42px;
+margin-bottom:50px;
+
+}
+
+.cards{
+
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+
+}
+
+.card{
+
+background:rgba(255,255,255,.08);
+padding:30px;
+border-radius:20px;
+backdrop-filter:blur(20px);
+transition:.4s;
+
+}
+
+.card:hover{
+
+transform:translateY(-10px);
+
+}
+
+.card h3{
+
+margin:15px 0;
+
+}
+
+/* AI SECTION */
+
+.ai{
+
+padding:80px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:50px;
+
+}
+
+.ai img{
+
+width:400px;
+
+}
+
+.ai h2{
+
+font-size:45px;
+margin-bottom:20px;
+
+}
+
+.ai p{
+
+line-height:34px;
+color:#dbeafe;
+
+}
+
+/* FOOTER */
+
+footer{
+
+padding:25px;
+text-align:center;
+background:#0f172a;
+margin-top:50px;
+
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+.hero{
+
+flex-direction:column-reverse;
+text-align:center;
+
+}
+
+.left h1{
+
+font-size:42px;
+
+}
+
+.buttons{
+
+justify-content:center;
+
+}
+
+.ai{
+
+flex-direction:column;
+
+}
+
+.circle{
+
+width:320px;
+height:320px;
+
+}
+
+.circle img{
+
+width:220px;
+
+}
+.highlight{
+    color:chocolate
+}
+
+}
+.profile-box{
+
+display:flex;
+align-items:center;
+gap:10px;
+background:rgba(255,255,255,.1);
+padding:6px 12px;
+border-radius:30px;
+backdrop-filter:blur(10px);
+
+}
+
+.profile-box img{
+
+width:45px;
+height:45px;
+border-radius:50%;
+object-fit:cover;
+border:2px solid #38bdf8;
+
+}
+
+.profile-info{
+
+display:flex;
+flex-direction:column;
+
+}
+
+.profile-info span{
+
+font-size:15px;
+font-weight:600;
+color:white;
+
+}
+
+.profile-info small{
+
+font-size:12px;
+color:#dbeafe;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">Deadline Guardian AI</div>
+
+<ul>
+
+<li><a href="settings.html">Settings</a></li>
+<li><a href="tasks.html">Features</a></li>
+<li><a href="analytics.html">Analytics</a></li>
+<li><a href="planner.html">Planner</a></li>
+<li><a href=login.html>Login</a></li>
+
+</ul>
+<div class="profile-box">
+
+    <img id="profilePic"
+         src="https://cdn-icons-png.flaticon.com/512/149/149071.png"
+         alt="Profile">
+
+    <div class="profile-info">
+        <span id="profileName">Student</span>
+        <small id="profileEmail">student@email.com</small>
+    </div>
+
+</div>
+
+<button class="btn" onclick="startApp()">Get Started</button>
+
+</nav>
+
+<section class="hero">
+
+<div class="left">
+
+<h1>Manage Your <span>Deadlines</span> with AI</h1>
+
+<p><strong style="color:cyan;">Plan Smarter. Achieve More. 🚀</strong><br>
+Transform your academic and professional journey with an intelligent assistant that plans your schedule, prioritizes tasks, predicts workload, and sends ✨smart reminders—so you stay ahead, reduce stress, and achieve more every day.
+
+</p>
+
+<div class="buttons">
+
+<button class="btn" onclick="startApp()">Launch App</button>
+
+<button class="btn secondary" onclick="learn()">Learn More</button>
+
+</div>
+
+</div>
+
+<div class="right">
+
+<div class="circle">
+
+<img src="https://cdn-icons-png.flaticon.com/512/4712/4712109.png">
+
+</div>
+
+</div>
+
+</section>
+
+<section class="features">
+
+<h2>Awesome Features</h2>
+
+<div class="cards">
+
+<div class="card">
+
+<h3>🤖 AI Scheduler</h3>
+
+<p>Automatically creates personalized study plans.</p>
+
+</div>
+
+<div class="card">
+
+<h3>📊 Analytics</h3>
+
+<p>Visualize productivity with beautiful dashboards.</p>
+
+</div>
+
+<div class="card">
+
+<h3>⚡ Smart Notifications</h3>
+
+<p>Receive intelligent reminders before deadlines.</p>
+
+</div>
+
+<div class="card">
+
+<h3>🎯 ML Predictions</h3>
+
+<p>Predict task completion and deadline risks.</p>
+
+</div>
+
+<div class="card">
+
+<h3>📅 Calendar</h3>
+
+<p>Track all upcoming tasks in one place.</p>
+
+</div>
+
+<div class="card">
+
+<h3>🏆 Productivity Score</h3>
+
+<p>Measure and improve your daily performance.</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="ai">
+
+<div>
+
+<h2>AI Powered Productivity</h2>
+
+<p>
+
+Deadline Guardian AI combines Machine Learning,
+Firebase, intelligent scheduling, analytics,
+and smart notifications to help students never miss
+important deadlines.
+
+</p>
+
+<br>
+
+<button class="btn">
+
+Explore AI Features
+
+</button>
+
+</div>
+
+<img src="https://cdn-icons-png.flaticon.com/512/4712/4712035.png">
+
+</section>
+
+<footer>
+
+🚀 Deadline Guardian AI — Transforming deadlines into achievements with 🧠 smart planning, ⏰ intelligent time management, and 🎯 personalized AI-powered productivity solutions.
+
+</footer>
+
+<script>
+
+function startApp(){
+
+alert("Redirecting to Login Page...");
+
+window.location.href="login.html";
+
+}
+
+function learn(){
+
+document.querySelector(".features").scrollIntoView({
+
+behavior:"smooth"
+
+});
+
+}
+
+// Fade Animation
+
+const cards=document.querySelectorAll(".card");
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    // Load saved settings
+    const settings = JSON.parse(localStorage.getItem("dg_settings") || "{}");
+
+    // Name
+    if(settings.name){
+        document.getElementById("profileName").textContent = settings.name;
+    }
+
+    // Email
+    if(settings.email){
+        document.getElementById("profileEmail").textContent = settings.email;
+    }
+
+    // Profile Image
+    const image = localStorage.getItem("profileImage");
+
+    if(image){
+        document.getElementById("profilePic").src = image;
+    }
+
+});
+// Load profile saved from Settings page
+
+const savedProfile = JSON.parse(localStorage.getItem("studentProfile"));
+
+if(savedProfile){
+
+    document.getElementById("profileName").textContent =
+        savedProfile.name || "Student";
+
+    document.getElementById("profileEmail").textContent =
+        savedProfile.email || "";
+
+    if(savedProfile.profileImage){
+
+        document.getElementById("profilePic").src =
+            savedProfile.profileImage;
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
